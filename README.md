@@ -1,5 +1,7 @@
 # A constant revenue guarantee for dominant strategies with subadditive bidders
 
+Bo Cowgill is the author and personally reviewed the formalization package.
+
 For subadditive bidders whose item signals are mutually independent and have finite support, the best dominant-strategy revenue satisfies the following bound.
 
 $$

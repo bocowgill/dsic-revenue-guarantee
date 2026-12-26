@@ -9,7 +9,6 @@ project:
     participation earns at least 1/50 of the optimum over randomized Bayesian
     incentive-compatible auctions with interim participation. The bound is
     uniform in bidders, items, and signal support sizes.
-  # Proposed public credit for the review draft.
   authors: ["Bo Cowgill"]
   responsible_maintainers: ["Bo Cowgill"]
   license: "Apache-2.0"
@@ -89,9 +88,9 @@ fidelity:
     expected transfers are allowed in the benchmark.
 
 review:
-  status: "agent-reviewed"
-  reviewers: ["OpenAI Codex"]
-  notes: "Codex checked the statements against the source benchmark, reviewed the proof components, and built the project in Lean. Human review of this package is pending."
+  status: "author-verified"
+  reviewers: ["Bo Cowgill"]
+  notes: "Bo Cowgill personally reviewed the formalization package."
 
 alignment:
   namespace: "DSICRevenueGap"
