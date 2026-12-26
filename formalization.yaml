@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Constant Dominant-Strategy Revenue Guarantee for Subadditive Bidders"
+  description: >-
+    In finite combinatorial auctions with independent item signals and
+    subadditive bidders, a deterministic dominant-strategy auction with ex-post
+    participation earns at least 1/50 of the optimum over randomized Bayesian
+    incentive-compatible auctions with interim participation. The bound is
+    uniform in bidders, items, and signal support sizes.
+  # Proposed public credit for the review draft.
+  authors: ["Bo Cowgill"]
+  responsible_maintainers: ["Bo Cowgill"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["econ.TH", "cs.GT"]
+  msc2020: ["91B03", "91B26"]
+
+sources:
+  - title: "A constant dominant-strategy revenue guarantee for subadditive bidders"
+    type: original-proof
+    relationship: other
+    note: >-
+      This development gives a deterministic factor-50 approximation to optimal
+      Bayesian revenue in the finite model with independent item signals. It
+      permits exact welfare maximization. Priority has not been independently established.
+  - title: "Concentration of Measure and Isoperimetric Inequalities in Product Spaces"
+    type: paper
+    authors: ["Michel Talagrand"]
+    id: "arXiv:math/9406212"
+    location: "https://arxiv.org/pdf/math/9406212#page=40"
+    relationship: background
+    note: "The product-space projection argument motivates the finite two-witness estimate."
+  - title: "Simple Mechanisms for Subadditive Buyers via Duality"
+    type: paper
+    authors: ["Yang Cai", "Mingfei Zhao"]
+    id: "arXiv:1611.06910"
+    location: "https://arxiv.org/abs/1611.06910"
+    relationship: background
+    note: "Studies approximating optimal Bayesian revenue by simple dominant-strategy mechanisms."
+  - title: "An O(log log m) Prophet Inequality for Subadditive Combinatorial Auctions"
+    type: paper
+    authors: ["Paul Dütting", "Thomas Kesselheim", "Brendan Lucier"]
+    id: "arXiv:2004.09784"
+    location: "https://arxiv.org/pdf/2004.09784#page=4"
+    relationship: background
+    note: "Theorem 1.3 provides a simple dominant-strategy approximation with a factor of order log log m."
+  - title: "Simultaneous Auctions are Approximately Revenue-Optimal for Subadditive Bidders"
+    type: paper
+    authors: ["Yang Cai", "Ziyun Chen", "Jinzhao Wu"]
+    id: "arXiv:2310.07977"
+    location: "https://arxiv.org/html/2310.07977#S3"
+    relationship: background
+    note: "The constant-factor guarantee in Theorem 3.1 concerns Bayes–Nash equilibria of simultaneous auctions."
+
+related_formalizations:
+  - id: "https://github.com/bocowgill/formal-conjectures/blob/8be4e28e0b207126e06330d1226484847d7f592e/FormalConjectures/Arxiv/2310.07977/DSICRevenueGap.lean"
+    relationship: builds-on
+    note: "PR #10689 supplies the finite model and the qualitative constant-factor question."
+
+status:
+  scope: >-
+    Finite products of independent bidder-item signals, with full support on
+    each declared marginal. Bundle values are local, monotone, subadditive, and
+    normalized at the empty set. Auctions can use lotteries, withhold items,
+    and make signed expected transfers. The theorem gives a deterministic
+    witness with ex-post participation. The reference Bayesian optimum uses
+    interim participation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.2-sol"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, incremental Lean language-server checks, and local Comparator verification."
+  notes: "Codex was used to formalize the proof in Lean."
+
+fidelity:
+  divergences: >-
+    The model and qualitative claim match the cited PR. The development proves
+    an explicit sufficient constant and includes a deterministic witness. The
+    guarantee is for finite-support priors and local bundle values. It makes
+    no sharp-constant, efficiency, or simple posted-price-only claim. Signed
+    expected transfers are allowed in the benchmark.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: "Codex checked the statements against the source benchmark, reviewed the proof components, and built the project in Lean. Human review of this package is pending."
+
+alignment:
+  namespace: "DSICRevenueGap"
+  statements:
+    - source: "Deterministic guarantee in the proof draft"
+      lean: "DSICRevenueGap.deterministic_guarantee"
+      module: "Proof.RevenueResult"
+      status: "proved"
+    - source: "Explicit factor for Formal Conjectures PR #10689"
+      lean: "DSICRevenueGap.one_fiftieth"
+      module: "Solution"
+      status: "proved"
+      note: "The existential-constant question follows by taking c = 1/50."
+
+acknowledgements: "Mathlib contributors and the Formal Conjectures authors, whose Apache-2.0 auction definitions are included."
